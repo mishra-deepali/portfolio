@@ -1,9 +1,11 @@
+
 import {
   createBrowserRouter,
   RouterProvider,
   createRoutesFromElements,
   Route,
 } from "react-router-dom";
+
 import MainLayout from "./layouts/MainLayout";
 
 // Pages
@@ -18,7 +20,7 @@ import NewsPage from "./pages/NewsPage";
 import CVPage from "./pages/CVPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
-// Base path for GitHub Pages deployment
+// GitHub Pages base path
 const basePath = import.meta.env.BASE_URL;
 
 const router = createBrowserRouter(
@@ -32,6 +34,7 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
+
       <Route
         path="/about"
         element={
@@ -40,6 +43,7 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
+
       <Route
         path="/research"
         element={
@@ -48,7 +52,16 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
-      {/* <Route path="/publications" element={<MainLayout><PublicationsPage /></MainLayout>} /> */}
+
+      <Route
+        path="/publications"
+        element={
+          <MainLayout>
+            <PublicationsPage />
+          </MainLayout>
+        }
+      />
+
       <Route
         path="/teaching"
         element={
@@ -57,6 +70,7 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
+
       <Route
         path="/expertise"
         element={
@@ -65,7 +79,16 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
-      {/* <Route path="/blog" element={<MainLayout><BlogPage /></MainLayout>} /> */}
+
+      <Route
+        path="/blog"
+        element={
+          <MainLayout>
+            <BlogPage />
+          </MainLayout>
+        }
+      />
+
       <Route
         path="/news"
         element={
@@ -74,6 +97,7 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
+
       <Route
         path="/cv"
         element={
@@ -82,6 +106,7 @@ const router = createBrowserRouter(
           </MainLayout>
         }
       />
+
       <Route
         path="*"
         element={
@@ -92,7 +117,9 @@ const router = createBrowserRouter(
       />
     </>
   ),
-  { basename: basePath }
+  {
+    basename: basePath,
+  }
 );
 
 function App() {
