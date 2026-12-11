@@ -1,6 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
 
 const profileImage = `${import.meta.env.BASE_URL}images/profile-pic.jpg`;
 
@@ -109,7 +110,7 @@ const Reveal = ({
   children,
   delay = 0,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   delay?: number;
 }) => {
   const reduceMotion = useReducedMotion();
@@ -156,12 +157,9 @@ const HomePage = () => {
 
   return (
     <div className="overflow-hidden bg-[#FAF5EA] text-[#2B2B2E]">
-
       {/* HERO */}
-
       <section className="relative">
         <div className="editorial-container grid items-center gap-14 py-20 sm:py-24 lg:min-h-[680px] lg:grid-cols-12 lg:gap-10 lg:py-28">
-
           <motion.div
             className="order-2 lg:order-1 lg:col-span-7"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -215,36 +213,31 @@ const HomePage = () => {
             </div>
           </motion.div>
 
+          {/* CLEAN EDITORIAL PORTRAIT */}
           <motion.div
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15 }}
           >
-            <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
-              <div className="absolute -right-3 -top-3 h-full w-full border border-[#C9A0A4] sm:-right-5 sm:-top-5" />
-
+            <div className="w-full max-w-[320px] sm:max-w-[350px]">
               <div className="portrait-arch relative aspect-[4/5] overflow-hidden bg-[#F2E9DA]">
                 <img
                   src={profileImage}
                   alt="Portrait of Dr. Deepali Mishra"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full scale-[1.06] object-cover object-[38%_center]"
                 />
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#C9A0A4] pt-4">
-                <p className="editorial-label">Researcher & Scientist</p>
-                <p className="font-editorial text-lg italic text-[#6B1E2E]">
-                  Data Science & AI
-                </p>
-              </div>
+              <p className="editorial-label mt-5 text-center">
+                Data Science · Artificial Intelligence
+              </p>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* ABOUT */}
-
       <section className="section-sand border-y border-[#C9A0A4]/60">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
@@ -292,7 +285,6 @@ const HomePage = () => {
       </section>
 
       {/* RESEARCH AREAS */}
-
       <section className="section-ivory">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
@@ -351,7 +343,6 @@ const HomePage = () => {
       </section>
 
       {/* RESEARCH APPROACH */}
-
       <section className="section-sand border-y border-[#C9A0A4]/60">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
@@ -371,7 +362,7 @@ const HomePage = () => {
               </p>
 
               <div className="mt-9 grid gap-0 border-y border-[#C9A0A4]/70 sm:grid-cols-2">
-                <div className="py-8 sm:pr-8 sm:border-r sm:border-[#C9A0A4]/70">
+                <div className="py-8 sm:border-r sm:border-[#C9A0A4]/70 sm:pr-8">
                   <p className="editorial-label">01 / Scientific foundations</p>
                   <h3 className="font-editorial mt-4 text-3xl text-[#6B1E2E]">
                     Understanding intelligence
@@ -399,7 +390,6 @@ const HomePage = () => {
       </section>
 
       {/* SELECTED WORK */}
-
       <section className="section-ivory">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
@@ -483,7 +473,6 @@ const HomePage = () => {
       </section>
 
       {/* PROFESSIONAL JOURNEY */}
-
       <section className="section-sand border-y border-[#C9A0A4]/60">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
@@ -533,7 +522,6 @@ const HomePage = () => {
       </section>
 
       {/* CONTACT */}
-
       <section className="section-ivory">
         <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
           <div className="lg:col-span-4">
@@ -578,7 +566,6 @@ const HomePage = () => {
           </Reveal>
         </div>
       </section>
-
     </div>
   );
 };
