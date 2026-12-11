@@ -9,81 +9,74 @@ const researchAreas = [
     number: "01",
     title: "Medical AI",
     description:
-      "Building clinically grounded vision-language systems for medical image understanding and clinical question answering.",
+      "Developing clinically grounded vision-language systems for medical image understanding, visual question answering and clinical reasoning.",
     tags: ["Medical VQA", "Clinical Reasoning", "Vision-Language Models"],
-    color: "cyan",
   },
   {
     number: "02",
     title: "Multimodal Intelligence",
     description:
-      "Exploring how AI systems can connect visual information, language, context and reasoning.",
+      "Studying how machines can connect visual information, language and contextual knowledge to support more capable reasoning.",
     tags: ["Multimodal Learning", "LLMs", "Visual Reasoning"],
-    color: "violet",
   },
   {
     number: "03",
     title: "Trustworthy AI Agents",
     description:
-      "Investigating trusted AI agents through consent, authorization, delegation and portable memory.",
+      "Exploring trusted AI agents through consent frameworks, authentication, authorization, delegation and portable memory.",
     tags: ["AI Agents", "Trust", "Consent Frameworks"],
-    color: "blue",
   },
   {
     number: "04",
     title: "AI for Digital Public Infrastructure",
     description:
-      "Exploring intelligent, consent-aware AI assistance and observability across digital public infrastructure.",
+      "Investigating intelligent AI assistance and agentic systems for MOSIP and non-MOSIP pathways, with trust and observability at their core.",
     tags: ["AI4DPI", "MOSIP", "AI Observability"],
-    color: "emerald",
   },
 ];
 
 const projects = [
   {
     number: "01",
-    category: "MEDICAL AI · DOCTORAL RESEARCH",
+    category: "DOCTORAL RESEARCH · MEDICAL AI",
     title: "SpineVision",
-    subtitle: "Making spine X-rays more understandable to AI.",
+    subtitle: "Understanding spine X-rays through visual question answering.",
     description:
-      "A clinically grounded study of spine X-ray visual question answering, expert-verified dataset development and multi-turn reasoning.",
-    metric: "2,187",
-    metricLabel: "Spine X-rays",
-    secondMetric: "8,272",
-    secondLabel: "Expert-verified QA pairs",
-    tags: ["Medical VQA", "Clinical Reasoning", "Dataset"],
+      "A clinically grounded study of spine X-ray VQA, expert-verified dataset development and multi-turn clinical reasoning.",
+    metrics: [
+      { value: "2,187", label: "Spine X-ray images" },
+      { value: "8,272", label: "Expert-verified QA pairs" },
+    ],
+    tags: ["Medical VQA", "Dataset Development", "Clinical Reasoning"],
     link: "/research",
-    accent: "cyan",
   },
   {
     number: "02",
     category: "MULTIMODAL LEARNING · RESEARCH",
     title: "DELTA-VQA",
-    subtitle: "Teaching AI to understand what changes between images.",
+    subtitle: "Reasoning about what changes across medical images.",
     description:
       "A longitudinal medical VQA research direction exploring cross-image differences, question-guided attention and visual reasoning.",
-    metric: "CIDA",
-    metricLabel: "Cross-image difference attention",
-    secondMetric: "QDT",
-    secondLabel: "Question-guided token selection",
+    metrics: [
+      { value: "CIDA", label: "Cross-image difference attention" },
+      { value: "QDT", label: "Question-guided token selection" },
+    ],
     tags: ["Vision-Language", "Longitudinal VQA", "Attention"],
     link: "/research",
-    accent: "violet",
   },
   {
     number: "03",
     category: "AI4DPI · APPLIED RESEARCH",
     title: "AI for Digital Public Infrastructure",
-    subtitle: "Building trusted intelligence around digital public services.",
+    subtitle: "Exploring trusted intelligence for digital public services.",
     description:
-      "Exploring AI assistants and agents for MOSIP and non-MOSIP pathways, with consent, trust, authorization and observability at the core.",
-    metric: "MOSIP",
-    metricLabel: "Digital identity pathways",
-    secondMetric: "AI4DPI",
-    secondLabel: "Gates Foundation initiative",
-    tags: ["AI Agents", "Consent", "Trust Framework"],
+      "Research on AI assistants and agents across MOSIP and non-MOSIP pathways, including consent, trust, authorization, delegation and observability.",
+    metrics: [
+      { value: "MOSIP", label: "Digital identity ecosystem" },
+      { value: "AI4DPI", label: "Gates Foundation initiative" },
+    ],
+    tags: ["AI Agents", "Consent", "Trust Frameworks"],
     link: "/expertise",
-    accent: "emerald",
   },
 ];
 
@@ -91,642 +84,498 @@ const journey = [
   {
     period: "2026 — Present",
     role: "Senior AI Research Scientist (Consultant)",
-    organisation: "Asian Institute of Technology",
+    organisation: "Asian Institute of Technology, Thailand",
     detail: "AI4DPI · Trustworthy AI · Intelligent Systems",
     current: true,
   },
   {
     period: "2023 — 2026",
-    role: "Dual Doctoral Research",
-    organisation: "AIT Thailand & IIT Kanpur",
-    detail: "Data Science, AI and Medical Vision-Language Research",
+    role: "Joint Doctoral Degree in Data Science & AI",
+    organisation: "AIT, Thailand & IIT Kanpur, India",
+    detail:
+      "Doctoral research in medical AI, multimodal learning and visual question answering.",
+    current: false,
   },
   {
     period: "Earlier",
     role: "Senior Software Engineer",
     organisation: "Itron",
-    detail: "Four years of software engineering experience",
+    detail: "Four years of professional software engineering experience.",
+    current: false,
   },
 ];
 
-const particles = [
-  { left: "8%", top: "20%", delay: 0 },
-  { left: "19%", top: "72%", delay: 1.2 },
-  { left: "34%", top: "15%", delay: 0.5 },
-  { left: "47%", top: "82%", delay: 1.8 },
-  { left: "63%", top: "24%", delay: 0.8 },
-  { left: "78%", top: "68%", delay: 1.5 },
-  { left: "91%", top: "35%", delay: 0.3 },
-];
+const Reveal = ({
+  children,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+}) => {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.65, delay, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const SectionHeading = ({
+  number,
+  label,
+  title,
+  description,
+}: {
+  number: string;
+  label: string;
+  title: string;
+  description?: string;
+}) => (
+  <div className="lg:sticky lg:top-32 lg:self-start">
+    <p className="section-number mb-4">{number}</p>
+    <p className="editorial-label">{label}</p>
+    <h2 className="font-editorial mt-4 text-4xl leading-[1.08] text-[#6B1E2E] sm:text-5xl">
+      {title}
+    </h2>
+    {description && (
+      <p className="mt-5 max-w-sm text-sm leading-7 text-[#686166]">
+        {description}
+      </p>
+    )}
+  </div>
+);
 
 const HomePage = () => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative overflow-hidden bg-[#080d18] text-white">
+    <div className="overflow-hidden bg-[#FAF5EA] text-[#2B2B2E]">
 
       {/* HERO */}
-      <section className="relative min-h-[calc(100vh-76px)] flex items-center">
-        {/* Background atmosphere */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute w-[500px] h-[500px] rounded-full bg-cyan-500/[0.07] blur-[140px] -top-48 -left-40" />
-          <div className="absolute w-[500px] h-[500px] rounded-full bg-violet-500/[0.08] blur-[140px] -bottom-48 right-0" />
 
-          <div
-            className="absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(148,163,184,0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.13) 1px, transparent 1px)",
-              backgroundSize: "65px 65px",
-              maskImage:
-                "linear-gradient(to bottom, black, transparent 85%)",
-            }}
-          />
+      <section className="relative">
+        <div className="editorial-container grid items-center gap-14 py-20 sm:py-24 lg:min-h-[680px] lg:grid-cols-12 lg:gap-10 lg:py-28">
 
-          {particles.map((particle, index) => (
-            <motion.span
-              key={index}
-              className="absolute w-1 h-1 rounded-full bg-cyan-300"
-              style={{
-                left: particle.left,
-                top: particle.top,
-              }}
-              animate={
-                reduceMotion
-                  ? {}
-                  : {
-                      y: [0, -18, 0],
-                      opacity: [0.2, 0.8, 0.2],
-                      scale: [1, 1.5, 1],
-                    }
-              }
-              transition={{
-                duration: 4 + index % 3,
-                delay: particle.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+          <motion.div
+            className="order-2 lg:order-1 lg:col-span-7"
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75 }}
+          >
+            <p className="editorial-label mb-7">
+              Research · Artificial Intelligence · Innovation
+            </p>
+
+            <p className="mb-3 text-sm tracking-[0.12em] text-[#766B6C]">
+              Welcome to my academic portfolio
+            </p>
+
+            <h1 className="font-editorial text-6xl leading-[0.98] tracking-[-0.035em] text-[#6B1E2E] sm:text-7xl lg:text-[88px]">
+              Dr. Deepali
+              <span className="mt-2 block italic">Mishra.</span>
+            </h1>
+
+            <div className="editorial-rule my-8 max-w-[150px]" />
+
+            <h2 className="max-w-2xl font-editorial text-2xl leading-snug text-[#3B3436] sm:text-3xl">
+              Exploring intelligent systems at the intersection of research
+              and real-world challenges.
+            </h2>
+
+            <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#625B5D]">
+              I am a doctoral graduate in Data Science and Artificial
+              Intelligence, and a Senior AI Research Scientist (Consultant)
+              at the Asian Institute of Technology, Thailand. My work spans
+              medical AI, multimodal intelligence and trustworthy AI systems
+              for Digital Public Infrastructure.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link to="/research" className="editorial-button">
+                Explore my research <span aria-hidden="true">↗</span>
+              </Link>
+
+              <Link to="/cv" className="editorial-button-outline">
+                View curriculum vitae
+              </Link>
+            </div>
+
+            <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.15em] text-[#85787A]">
+              <span>Asian Institute of Technology</span>
+              <span className="text-[#C9A0A4]">/</span>
+              <span>IIT Kanpur</span>
+              <span className="text-[#C9A0A4]">/</span>
+              <span>Thailand · India</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+          >
+            <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
+              <div className="absolute -right-3 -top-3 h-full w-full border border-[#C9A0A4] sm:-right-5 sm:-top-5" />
+
+              <div className="portrait-arch relative aspect-[4/5] overflow-hidden bg-[#F2E9DA]">
+                <img
+                  src={profileImage}
+                  alt="Portrait of Dr. Deepali Mishra"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-[#C9A0A4] pt-4">
+                <p className="editorial-label">Researcher & Scientist</p>
+                <p className="font-editorial text-lg italic text-[#6B1E2E]">
+                  Data Science & AI
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+
+      <section className="section-sand border-y border-[#C9A0A4]/60">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="i."
+              label="A little about me"
+              title="Research with a purpose."
             />
-          ))}
-        </div>
-
-        <div className="relative max-w-7xl mx-auto w-full px-6 sm:px-8 py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-
-            {/* Introduction */}
-            <motion.div
-              className="lg:col-span-7 relative z-10"
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="inline-flex items-center gap-3 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-2 mb-9">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-cyan-200">
-                  AI Research · Intelligent Systems · Real-world Impact
-                </span>
-              </div>
-
-              <p className="text-sm text-slate-400 tracking-[0.25em] uppercase mb-4">
-                Hello, I'm
-              </p>
-
-              <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-semibold tracking-[-0.055em] leading-[1.04]">
-                Deepali
-                <span className="block bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-400 bg-clip-text text-transparent">
-                  Mishra.
-                </span>
-              </h1>
-
-              <h2 className="mt-8 text-xl sm:text-2xl lg:text-[27px] leading-snug font-medium text-slate-200 max-w-2xl">
-                Building intelligent systems that connect{" "}
-                <span className="text-cyan-300">research</span> with{" "}
-                <span className="text-violet-300">reality.</span>
-              </h2>
-
-              <p className="mt-6 text-base text-slate-400 leading-[1.9] max-w-2xl">
-                I am a PhD graduate in Data Science and Artificial
-                Intelligence, and a Senior AI Research Scientist (Consultant)
-                at the Asian Institute of Technology, Thailand. My work
-                explores medical AI, multimodal intelligence and trustworthy
-                AI systems for Digital Public Infrastructure.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  to="/research"
-                  className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-cyan-400 text-[#080d18] font-semibold text-sm hover:bg-cyan-300 transition-colors"
-                >
-                  Explore my research
-                  <span className="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-
-                <Link
-                  to="/cv"
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl border border-white/15 bg-white/[0.03] text-white text-sm font-medium hover:bg-white/[0.08] transition-colors"
-                >
-                  View my CV
-                  <span>↗</span>
-                </Link>
-              </div>
-
-              <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-slate-500">
-                <span>AIT Thailand</span>
-                <span className="text-slate-700">◆</span>
-                <span>IIT Kanpur, India</span>
-                <span className="text-slate-700">◆</span>
-                <span>AI4DPI</span>
-              </div>
-            </motion.div>
-
-            {/* Portrait */}
-            <motion.div
-              className="lg:col-span-5 flex justify-center lg:justify-end"
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.92, x: 25 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.2 }}
-            >
-              <div className="relative w-full max-w-[390px]">
-
-                {/* Decorative rings */}
-                <motion.div
-                  className="absolute -inset-5 rounded-[38px] border border-cyan-400/20"
-                  animate={reduceMotion ? {} : { rotate: [0, 2, 0] }}
-                  transition={{ duration: 12, repeat: Infinity }}
-                />
-
-                <div className="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-violet-500/20 blur-3xl" />
-                <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-cyan-500/20 blur-3xl" />
-
-                <div className="relative rounded-[30px] border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-3 shadow-2xl shadow-black/30">
-                  <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] bg-[#111b2c]">
-                    <img
-                      src={profileImage}
-                      alt="Deepali Mishra"
-                      className="absolute inset-0 w-full h-full object-cover object-center"
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#080d18]/90 via-transparent to-transparent" />
-
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <p className="text-xs tracking-[0.2em] uppercase text-cyan-300">
-                        Research & Innovation
-                      </p>
-                      <p className="mt-2 text-xl font-semibold">
-                        Exploring what's next.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating identity card */}
-                <motion.div
-                  className="absolute -left-8 sm:-left-16 top-12 max-w-[180px] rounded-2xl border border-white/10 bg-[#111b2c]/95 backdrop-blur-xl p-4 shadow-xl"
-                  animate={reduceMotion ? {} : { y: [0, -8, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <div className="text-xs text-slate-500">Academic milestone</div>
-                  <div className="mt-2 text-2xl font-semibold text-cyan-300">
-                    PhD
-                  </div>
-                  <div className="text-xs text-slate-400 mt-1">
-                    Data Science & AI
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="absolute -right-3 sm:-right-9 bottom-20 rounded-2xl border border-white/10 bg-[#111b2c]/95 backdrop-blur-xl p-4 shadow-xl"
-                  animate={reduceMotion ? {} : { y: [0, 8, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span className="text-xs text-slate-300">
-                      AI Research
-                    </span>
-                  </div>
-                  <div className="mt-2 text-sm font-medium text-white">
-                    AIT Thailand
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
           </div>
 
-          {/* Scroll indicator */}
-          <motion.div
-            className="hidden md:flex items-center gap-3 mt-20 text-[10px] tracking-[0.25em] uppercase text-slate-600"
-            animate={reduceMotion ? {} : { opacity: [0.4, 1, 0.4] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
-            <span className="w-8 h-px bg-slate-600" />
-            Scroll to explore
-          </motion.div>
+          <Reveal>
+            <div className="lg:col-span-8">
+              <p className="font-editorial text-2xl leading-relaxed text-[#6B1E2E] sm:text-3xl">
+                I am interested in building AI systems that do more than
+                process information — systems that can understand, reason
+                and support meaningful decisions.
+              </p>
+
+              <div className="mt-7 grid gap-6 text-sm leading-8 text-[#625B5D] sm:grid-cols-2">
+                <p>
+                  My academic journey brought together doctoral research
+                  at the Asian Institute of Technology and IIT Kanpur.
+                  My thesis, <em>SpineVision</em>, investigated clinically
+                  grounded visual question answering for spine X-rays,
+                  including dataset development and multi-turn reasoning.
+                </p>
+
+                <p>
+                  My current work extends into trustworthy AI and Digital
+                  Public Infrastructure. At AIT, I contribute to research
+                  exploring AI assistants and agents, consent-driven
+                  interactions and observability for digital public services.
+                </p>
+              </div>
+
+              <Link
+                to="/about"
+                className="editorial-link mt-8 inline-flex items-center gap-3"
+              >
+                More about my journey <span>↗</span>
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* RESEARCH UNIVERSE */}
-      <section className="relative border-t border-white/[0.06] py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      {/* RESEARCH AREAS */}
 
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mb-14"
-          >
-            <span className="text-xs uppercase tracking-[0.25em] text-cyan-400 font-semibold">
-              Research Universe
-            </span>
-
-            <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
-              Different problems.
-              <span className="block text-slate-500 mt-2">
-                One pursuit: intelligent systems.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-slate-400 leading-relaxed max-w-2xl">
-              My research spans clinical intelligence and trustworthy AI.
-              Across these domains, I explore how machines can understand
-              complex information, reason responsibly and support real-world
-              decisions.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {researchAreas.map((area, index) => (
-              <motion.div
-                key={area.number}
-                initial={reduceMotion ? false : { opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={reduceMotion ? {} : { y: -5 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-7 sm:p-8 hover:bg-white/[0.045] transition-colors"
-              >
-                <div
-                  className={`absolute -top-20 -right-20 w-48 h-48 rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity ${
-                    area.color === "cyan"
-                      ? "bg-cyan-400"
-                      : area.color === "violet"
-                      ? "bg-violet-400"
-                      : area.color === "blue"
-                      ? "bg-blue-400"
-                      : "bg-emerald-400"
-                  }`}
-                />
-
-                <div className="relative">
-                  <div className="flex justify-between items-start">
-                    <span className="text-xs tracking-[0.2em] text-slate-600">
-                      {area.number}
-                    </span>
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        area.color === "cyan"
-                          ? "bg-cyan-400"
-                          : area.color === "violet"
-                          ? "bg-violet-400"
-                          : area.color === "blue"
-                          ? "bg-blue-400"
-                          : "bg-emerald-400"
-                      }`}
-                    />
-                  </div>
-
-                  <h3 className="mt-8 text-xl sm:text-2xl font-semibold text-white">
-                    {area.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                    {area.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mt-7">
-                    {area.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] sm:text-xs px-3 py-1.5 rounded-full border border-white/[0.08] text-slate-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+      <section className="section-ivory">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="ii."
+              label="Research interests"
+              title="Questions that guide my work."
+              description="My research connects clinical intelligence, multimodal learning and trustworthy AI applications."
+            />
           </div>
 
-          <div className="mt-8">
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-[#C9A0A4]/70 border-y border-[#C9A0A4]/70">
+              {researchAreas.map((area, index) => (
+                <Reveal key={area.number} delay={index * 0.06}>
+                  <article className="py-7 sm:py-8">
+                    <div className="flex items-start gap-5">
+                      <span className="pt-1 text-xs tracking-widest text-[#A77B82]">
+                        {area.number}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-editorial text-2xl text-[#6B1E2E] sm:text-3xl">
+                          {area.title}
+                        </h3>
+
+                        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#625B5D]">
+                          {area.description}
+                        </p>
+
+                        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                          {area.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[10px] uppercase tracking-[0.12em] text-[#8A7376]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
             <Link
               to="/research"
-              className="inline-flex items-center gap-3 text-sm text-cyan-300 hover:text-cyan-200 transition-colors"
+              className="editorial-link mt-8 inline-flex items-center gap-3"
             >
-              Explore research directions <span>→</span>
+              Discover my research <span>↗</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* FROM RESEARCH TO REAL WORLD */}
-      <section className="relative py-24 lg:py-28 bg-[#0b1220] border-y border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      {/* RESEARCH APPROACH */}
 
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-[0.25em] text-violet-300 font-semibold">
-              From Research to Real World
-            </span>
-
-            <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
-              Research that moves
-              <span className="block text-slate-500 mt-2">
-                beyond the laboratory.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-sm sm:text-base text-slate-400 leading-relaxed">
-              From understanding medical images to exploring trustworthy
-              AI agents, I am interested in turning advances in AI into
-              systems that can be evaluated, trusted and applied.
-            </p>
+      <section className="section-sand border-y border-[#C9A0A4]/60">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="iii."
+              label="Research perspective"
+              title="From understanding to application."
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-7 items-center">
-
-            <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.04] p-8">
-              <span className="text-xs uppercase tracking-[0.2em] text-cyan-300">
-                Scientific foundations
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold">
-                Understanding intelligence
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                Multimodal representations, visual understanding, language,
-                clinical reasoning and question answering.
+          <Reveal>
+            <div className="lg:col-span-8">
+              <p className="max-w-2xl text-sm leading-8 text-[#625B5D]">
+                Across my research, I am interested in connecting the
+                foundations of intelligent systems with the requirements
+                of practical and responsible applications.
               </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {["Representation", "Reasoning", "Evaluation"].map((item) => (
-                  <span key={item} className="px-3 py-1.5 rounded-full bg-cyan-400/10 text-cyan-200 text-xs">
-                    {item}
-                  </span>
-                ))}
+
+              <div className="mt-9 grid gap-0 border-y border-[#C9A0A4]/70 sm:grid-cols-2">
+                <div className="py-8 sm:pr-8 sm:border-r sm:border-[#C9A0A4]/70">
+                  <p className="editorial-label">01 / Scientific foundations</p>
+                  <h3 className="font-editorial mt-4 text-3xl text-[#6B1E2E]">
+                    Understanding intelligence
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-[#625B5D]">
+                    Multimodal representations, visual understanding,
+                    language, clinical reasoning and evaluation.
+                  </p>
+                </div>
+
+                <div className="py-8 sm:pl-8">
+                  <p className="editorial-label">02 / Applied systems</p>
+                  <h3 className="font-editorial mt-4 text-3xl text-[#6B1E2E]">
+                    Building trusted applications
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-[#625B5D]">
+                    AI agents, consent-aware delegation, trust frameworks,
+                    observability and digital public infrastructure.
+                  </p>
+                </div>
               </div>
             </div>
-
-            <div className="flex justify-center items-center">
-              <motion.div
-                className="w-14 h-14 rounded-full border border-white/10 bg-white/[0.04] flex items-center justify-center text-2xl text-cyan-300"
-                animate={reduceMotion ? {} : { rotate: 360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-              >
-                ↔
-              </motion.div>
-            </div>
-
-            <div className="rounded-2xl border border-violet-400/20 bg-violet-400/[0.04] p-8">
-              <span className="text-xs uppercase tracking-[0.2em] text-violet-300">
-                Applied intelligent systems
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold">
-                Building trusted applications
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                AI agents, consent-aware delegation, trust frameworks,
-                observability and intelligent digital public infrastructure.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {["Trust", "Consent", "Impact"].map((item) => (
-                  <span key={item} className="px-3 py-1.5 rounded-full bg-violet-400/10 text-violet-200 text-xs">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* SELECTED PROJECTS */}
-      <section className="py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      {/* SELECTED WORK */}
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-cyan-400 font-semibold">
-                Selected Work
-              </span>
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
-                Ideas in action.
-              </h2>
-              <p className="mt-5 max-w-2xl text-sm sm:text-base text-slate-400 leading-relaxed">
-                A selection of research and applied initiatives connecting
-                artificial intelligence with meaningful real-world problems.
-              </p>
+      <section className="section-ivory">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="iv."
+              label="Selected work"
+              title="Research in practice."
+              description="A selection of doctoral research and ongoing applied research initiatives."
+            />
+          </div>
+
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-[#C9A0A4]/70 border-y border-[#C9A0A4]/70">
+              {projects.map((project, index) => (
+                <Reveal key={project.number} delay={index * 0.07}>
+                  <article className="py-8 sm:py-9">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="editorial-label">
+                        {project.category}
+                      </span>
+                      <span className="text-xs text-[#A77B82]">
+                        {project.number}
+                      </span>
+                    </div>
+
+                    <h3 className="font-editorial mt-4 text-3xl text-[#6B1E2E] sm:text-4xl">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-2 font-medium text-[#51484A]">
+                      {project.subtitle}
+                    </p>
+
+                    <p className="mt-4 max-w-2xl text-sm leading-7 text-[#625B5D]">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-6 grid grid-cols-2 gap-5 border-y border-[#C9A0A4]/60 py-5">
+                      {project.metrics.map((metric) => (
+                        <div key={metric.value}>
+                          <p className="font-editorial text-2xl text-[#6B1E2E] sm:text-3xl">
+                            {metric.value}
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-[#817477]">
+                            {metric.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] uppercase tracking-[0.12em] text-[#8A7376]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <Link
+                      to={project.link}
+                      className="editorial-link mt-6 inline-flex items-center gap-3"
+                    >
+                      Explore this work <span>↗</span>
+                    </Link>
+                  </article>
+                </Reveal>
+              ))}
             </div>
 
             <Link
               to="/research"
-              className="text-sm text-cyan-300 hover:text-cyan-200 whitespace-nowrap"
+              className="editorial-link mt-8 inline-flex items-center gap-3"
             >
-              View all research →
+              View all research <span>↗</span>
             </Link>
-          </div>
-
-          <div className="space-y-5">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.number}
-                initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7 sm:p-9 hover:border-white/15 hover:bg-white/[0.035] transition-all"
-              >
-                <div className="lg:col-span-1">
-                  <span className="text-sm text-slate-600 tracking-widest">
-                    {project.number}
-                  </span>
-                </div>
-
-                <div className="lg:col-span-6">
-                  <span className="text-[10px] sm:text-xs tracking-[0.18em] text-slate-500 uppercase">
-                    {project.category}
-                  </span>
-
-                  <h3 className="mt-4 text-2xl sm:text-3xl font-semibold group-hover:text-cyan-200 transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm font-medium text-slate-300">
-                    {project.subtitle}
-                  </p>
-
-                  <p className="mt-4 text-sm leading-relaxed text-slate-400 max-w-2xl">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mt-5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] px-3 py-1.5 rounded-full border border-white/10 text-slate-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-4 grid grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-white/[0.035] border border-white/[0.06] p-4">
-                    <div className="text-xl sm:text-2xl font-semibold text-white">
-                      {project.metric}
-                    </div>
-                    <div className="mt-2 text-xs leading-relaxed text-slate-500">
-                      {project.metricLabel}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-white/[0.035] border border-white/[0.06] p-4">
-                    <div className="text-xl sm:text-2xl font-semibold text-white">
-                      {project.secondMetric}
-                    </div>
-                    <div className="mt-2 text-xs leading-relaxed text-slate-500">
-                      {project.secondLabel}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-1 flex lg:justify-end">
-                  <Link
-                    to={project.link}
-                    aria-label={`Explore ${project.title}`}
-                    className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 group-hover:border-cyan-400/40 transition-all"
-                  >
-                    ↗
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
 
       {/* PROFESSIONAL JOURNEY */}
-      <section className="py-24 lg:py-28 bg-[#0b1220] border-y border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
+      <section className="section-sand border-y border-[#C9A0A4]/60">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="v."
+              label="Professional journey"
+              title="A path across disciplines."
+              description="From software engineering to doctoral research and applied AI."
+            />
+          </div>
 
-            <div className="lg:col-span-5">
-              <span className="text-xs uppercase tracking-[0.25em] text-cyan-400 font-semibold">
-                The Journey
-              </span>
-
-              <h2 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight">
-                From engineering
-                <span className="block text-slate-500 mt-2">
-                  to AI research.
-                </span>
-              </h2>
-
-              <p className="mt-6 text-sm text-slate-400 leading-relaxed max-w-md">
-                My journey combines industry experience, doctoral research
-                and interdisciplinary work across AI and digital public
-                infrastructure.
-              </p>
-
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-3 mt-8 text-sm text-cyan-300 hover:text-cyan-200"
-              >
-                More about my journey <span>→</span>
-              </Link>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="relative border-l border-white/10 ml-2 space-y-10">
-                {journey.map((item, index) => (
-                  <motion.div
-                    key={item.role}
-                    initial={reduceMotion ? false : { opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.12 }}
-                    className="relative pl-8"
-                  >
-                    <span
-                      className={`absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full ring-4 ring-[#0b1220] ${
-                        item.current ? "bg-cyan-400" : "bg-slate-600"
-                      }`}
-                    />
-
-                    <span className="text-xs tracking-[0.15em] uppercase text-slate-500">
+          <div className="lg:col-span-8">
+            <div className="border-y border-[#C9A0A4]/70">
+              {journey.map((item, index) => (
+                <Reveal key={item.role} delay={index * 0.08}>
+                  <article className="grid gap-3 border-b border-[#C9A0A4]/60 py-7 last:border-b-0 sm:grid-cols-[150px_1fr] sm:gap-8">
+                    <p className="editorial-label pt-1">
                       {item.period}
-                    </span>
-
-                    <h3 className="mt-3 text-lg sm:text-xl font-semibold text-white">
-                      {item.role}
-                    </h3>
-
-                    <p className="mt-2 text-sm text-cyan-300">
-                      {item.organisation}
                     </p>
 
-                    <p className="mt-2 text-sm text-slate-500">
-                      {item.detail}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+                    <div>
+                      <h3 className="font-editorial text-2xl text-[#6B1E2E] sm:text-3xl">
+                        {item.role}
+                      </h3>
+
+                      <p className="mt-2 text-sm font-medium text-[#51484A]">
+                        {item.organisation}
+                      </p>
+
+                      <p className="mt-3 text-sm leading-7 text-[#756A6C]">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
             </div>
+
+            <Link
+              to="/about"
+              className="editorial-link mt-8 inline-flex items-center gap-3"
+            >
+              Read more about my background <span>↗</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.07] via-transparent to-violet-500/[0.08]" />
+      {/* CONTACT */}
 
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <span className="text-xs uppercase tracking-[0.25em] text-cyan-400 font-semibold">
-            What's next?
-          </span>
-
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">
-            Let's build something
-            <span className="block text-slate-500 mt-2">
-              meaningful with AI.
-            </span>
-          </h2>
-
-          <p className="mt-6 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto">
-            I am interested in research collaborations and interdisciplinary
-            conversations around medical AI, trustworthy intelligent systems
-            and digital public infrastructure.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4 mt-9">
-            <a
-              href="mailto:st124434@ait.asia"
-              className="px-7 py-3.5 rounded-xl bg-cyan-400 text-[#080d18] text-sm font-semibold hover:bg-cyan-300 transition-colors"
-            >
-              Get in touch ↗
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/mishra-deepali/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-xl border border-white/15 text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-            >
-              Connect on LinkedIn
-            </a>
+      <section className="section-ivory">
+        <div className="editorial-container grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="vi."
+              label="Get in touch"
+              title="Let's start a conversation."
+            />
           </div>
+
+          <Reveal>
+            <div className="lg:col-span-8">
+              <p className="font-editorial max-w-2xl text-3xl leading-relaxed text-[#6B1E2E] sm:text-4xl">
+                I welcome conversations around research, collaboration and
+                the responsible application of artificial intelligence.
+              </p>
+
+              <p className="mt-6 max-w-xl text-sm leading-8 text-[#625B5D]">
+                If you are interested in medical AI, multimodal learning,
+                trustworthy AI agents or Digital Public Infrastructure,
+                I would be glad to connect.
+              </p>
+
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a
+                  href="mailto:st124434@ait.asia"
+                  className="editorial-button"
+                >
+                  Write to me <span aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/mishra-deepali/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-button-outline"
+                >
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
