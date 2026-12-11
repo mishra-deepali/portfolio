@@ -9,10 +9,13 @@ type MainLayoutProps = {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#080d18] text-white">
+    <div
+      id="top"
+      className="relative flex min-h-screen flex-col bg-[#FAF5EA] text-[#2B2B2E]"
+    >
       <Navbar />
 
-      <main className="flex-grow pt-[76px]">
+      <main className="flex-grow pt-[80px]">
         {children}
       </main>
 
