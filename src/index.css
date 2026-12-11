@@ -1,4 +1,4 @@
-@tailwind base;
+/* @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -68,7 +68,7 @@
 }
 
 /* Animations */
-@keyframes fadeIn {
+/* @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -81,4 +81,468 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.5s ease-out forwards;
+} */ 
+
+
+
+/* ==========================================
+   DR. DEEPALI MISHRA
+   THE RESEARCHER'S JOURNAL
+   Global Editorial Design System
+========================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;450;500;600;700&display=swap');
+
+/* Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ==========================================
+   1. DESIGN TOKENS
+========================================== */
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 42 56% 95%;
+    --foreground: 240 3% 17%;
+
+    --card: 42 56% 95%;
+    --card-foreground: 240 3% 17%;
+
+    --popover: 42 56% 95%;
+    --popover-foreground: 240 3% 17%;
+
+    /* Burgundy */
+    --primary: 347 56% 27%;
+    --primary-foreground: 42 56% 95%;
+
+    /* Warm beige */
+    --secondary: 36 43% 90%;
+    --secondary-foreground: 240 3% 17%;
+
+    /* Muted tones */
+    --muted: 36 43% 90%;
+    --muted-foreground: 20 8% 42%;
+
+    /* Rose accent */
+    --accent: 354 28% 71%;
+    --accent-foreground: 347 56% 27%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 354 28% 71%;
+    --input: 354 20% 78%;
+    --ring: 347 56% 27%;
+
+    /* Sharp editorial corners */
+    --radius: 2px;
+
+    /* Custom design tokens */
+    --color-burgundy: #6B1E2E;
+    --color-ivory: #FAF5EA;
+    --color-sand: #F2E9DA;
+    --color-rose: #C9A0A4;
+    --color-charcoal: #2B2B2E;
+    --color-muted: #756D68;
+  }
+
+
+  /* ==========================================
+     2. GLOBAL RESET AND TYPOGRAPHY
+  ========================================== */
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    background-color: var(--color-ivory);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    margin: 0;
+    min-width: 320px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+
+    color: var(--color-charcoal);
+    background-color: var(--color-ivory);
+
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+
+  /* ==========================================
+     3. EDITORIAL HEADINGS
+  ========================================== */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--color-burgundy);
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+  }
+
+  h4 {
+    font-size: 1.6rem;
+  }
+
+  h5 {
+    font-size: 1.3rem;
+  }
+
+  h6 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+
+  /* ==========================================
+     4. LINKS AND INTERACTIONS
+  ========================================== */
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition:
+      color 220ms ease,
+      border-color 220ms ease,
+      opacity 220ms ease;
+  }
+
+  a:hover {
+    color: var(--color-burgundy);
+  }
+
+  button {
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: var(--color-ivory);
+    background: var(--color-burgundy);
+  }
+
+
+  /* ==========================================
+     5. IMAGES
+  ========================================== */
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+
+  /* ==========================================
+     6. SCROLLBAR
+  ========================================== */
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rose) var(--color-ivory);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ivory);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rose);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-burgundy);
+  }
 }
+
+
+/* ==========================================
+   7. REUSABLE EDITORIAL COMPONENTS
+========================================== */
+
+@layer components {
+
+  /* Main page container */
+  .editorial-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(24px, 5vw, 76px);
+  }
+
+  /* Display typography */
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Small uppercase labels */
+  .editorial-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--color-burgundy);
+  }
+
+  /* Roman numeral */
+  .section-number {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--color-burgundy);
+  }
+
+  /* Thin rose divider */
+  .editorial-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-rose);
+  }
+
+  /* Double rule */
+  .editorial-double-rule {
+    width: 100%;
+    height: 5px;
+    border-top: 1px solid var(--color-burgundy);
+    border-bottom: 1px solid var(--color-burgundy);
+  }
+
+  /* Editorial section backgrounds */
+  .section-ivory {
+    background-color: var(--color-ivory);
+  }
+
+  .section-sand {
+    background-color: var(--color-sand);
+  }
+
+  /* Burgundy button */
+  .editorial-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 24px;
+
+    border: 1px solid var(--color-burgundy);
+    border-radius: 2px;
+
+    background-color: var(--color-burgundy);
+    color: var(--color-ivory);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  .editorial-button:hover {
+    background-color: transparent;
+    color: var(--color-burgundy);
+  }
+
+  /* Outline button */
+  .editorial-button-outline {
+    background-color: transparent;
+    color: var(--color-burgundy);
+  }
+
+  .editorial-button-outline:hover {
+    background-color: var(--color-burgundy);
+    color: var(--color-ivory);
+  }
+
+  /* Publication or project separators */
+  .editorial-list-item {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-rose);
+  }
+
+  /* Arch-shaped portrait */
+  .portrait-arch {
+    overflow: hidden;
+    border: 1px solid var(--color-burgundy);
+    border-radius: 50% 50% 2px 2px;
+  }
+
+  .portrait-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Subtle hover underline */
+  .editorial-link {
+    position: relative;
+    display: inline-block;
+    color: var(--color-burgundy);
+  }
+
+  .editorial-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-burgundy);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+
+/* ==========================================
+   8. SUBTLE ANIMATIONS
+========================================== */
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorialFadeIn 700ms ease-out both;
+}
+
+.animate-editorial-delay {
+  animation-delay: 180ms;
+}
+
+
+/* ==========================================
+   9. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .editorial-container {
+    padding-inline: 22px;
+  }
+
+  .editorial-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.13em;
+  }
+
+  .editorial-button {
+    padding: 11px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .editorial-container {
+    padding-inline: 18px;
+  }
+
+  h1 {
+    font-size: 2.7rem;
+  }
+}
+
+
+/* ==========================================
+   10. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
